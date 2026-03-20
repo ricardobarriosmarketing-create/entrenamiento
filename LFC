@@ -1,0 +1,1049 @@
+<style>
+  :root {
+    --max: 1140px;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e5eaf2;
+    --blue: #2f6cf6;
+    --blue2: #1f55d6;
+    --maroon: #6b1d1d;
+    --maroon2: #7f2525;
+    --green: #16a34a;
+    --yellow: #f59e0b;
+    --shadow: 0 12px 30px rgba(2,6,23,.08);
+    --shadow2: 0 20px 55px rgba(2,6,23,.14);
+    --r: 18px;
+    --r2: 14px;
+}
+
+  /* Wrapper (scoped to avoid fighting Divi) */
+.vf2 {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+}
+
+.vf2 * {
+    box-sizing: border-box;
+}
+
+.vf2 a {
+    color: inherit;
+}
+
+.vf2 .ct {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+.vf2 .sec {
+    padding: 68px 0;
+}
+
+.vf2 .muted {
+    color: var(--muted);
+}
+
+.vf2 h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin: 12px 0 10px;
+}
+
+.vf2 h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin: 0 0 10px;
+}
+
+.vf2 h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.vf2 p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.vf2 .small {
+    font-size: 13px;
+}
+
+.vf2 .center {
+    text-align: center;
+}
+
+  /* Premium button hover */
+.vf2 .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    font-weight: 800;
+    cursor: pointer;
+    transform: translateZ(0);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    overflow: hidden;
+    user-select: none;
+    white-space: nowrap;
+}
+
+  /* Shine effect */
+.vf2 .btn::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -60%;
+    width: 60%;
+    height: 180%;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(12deg);
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+
+.vf2 .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(2,6,23,.18);
+}
+
+.vf2 .btn:hover::after {
+    opacity: 1;
+    animation: vf2shine .8s ease forwards;
+}
+
+@keyframes vf2shine {
+    0% {
+        left: -60%;
+    }
+
+    100% {
+        left: 140%;
+    }
+}
+
+.vf2 .btn-blue {
+    background: var(--blue);
+    color: #fff;
+}
+
+.vf2 .btn-blue:hover {
+    background: var(--blue2);
+    box-shadow: 0 16px 34px rgba(47,108,246,.28);
+}
+
+.vf2 .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.vf2 .btn-outline:hover {
+    border-color: #cfd8e6;
+    box-shadow: 0 16px 34px rgba(2,6,23,.10);
+}
+
+.vf2 .btn-maroon {
+    background: var(--maroon);
+    color: #fff;
+}
+
+.vf2 .btn-maroon:hover {
+    background: var(--maroon2);
+    box-shadow: 0 16px 34px rgba(107,29,29,.28);
+}
+
+  /* Pills */
+.vf2 .pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.vf2 .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 22px rgba(2,6,23,.05);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.vf2 .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--green);
+}
+
+  /* HERO */
+.vf2 .hero {
+    padding: 52px 0 26px;
+    background: radial-gradient(1100px 420px at 35% 10%, #ffffff 0%, #f2f6ff 45%, #eef2ff 100%);
+}
+
+.vf2 .heroGrid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+}
+
+.vf2 .heroActions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.vf2 .heroImg {
+    position: relative;
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: var(--shadow2);
+    border: 1px solid rgba(229,234,242,.8);
+    min-height: 300px;
+    background: #0b1220;
+}
+
+.vf2 .heroImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.vf2 .heroBadge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 13px;
+    background: rgba(107,29,29,.96);
+    color: #fff;
+    box-shadow: 0 14px 34px rgba(2,6,23,.28);
+}
+
+  /* Cards (materials) */
+.vf2 .cards3 {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3,1fr);
+    margin-top: 18px;
+}
+
+.vf2 .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.vf2 .cImg {
+    height: 160px;
+    background: #0b1220;
+}
+
+.vf2 .cImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.vf2 .cBody {
+    padding: 16px;
+}
+
+.vf2 .cMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.vf2 .ico {
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245,158,11,.16);
+    border: 1px solid rgba(245,158,11,.22);
+    color: #92400e;
+    flex: 0 0 22px;
+}
+
+.vf2 ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.vf2 li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.35;
+}
+
+.vf2 .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background: rgba(22,163,74,.12);
+    border: 1px solid rgba(22,163,74,.22);
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex: 0 0 18px;
+    margin-top: 1px;
+}
+
+.vf2 .cLink {
+    margin-top: 12px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--maroon);
+    text-decoration: none;
+}
+
+.vf2 .cLink:hover {
+    opacity: .85;
+    text-decoration: underline;
+}
+
+  /* Why local */
+.vf2 .why {
+    background: #f7f9fd;
+}
+
+.vf2 .whyGrid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3,1fr);
+    margin-top: 18px;
+}
+
+.vf2 .wCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    min-height: 138px;
+}
+
+.vf2 .wIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(47,108,246,.12);
+    border: 1px solid rgba(47,108,246,.18);
+    color: var(--blue);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.vf2 .stats {
+    margin-top: 16px;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4,1fr);
+}
+
+.vf2 .stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 10px 22px rgba(2,6,23,.05);
+}
+
+.vf2 .stat strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 1000;
+}
+
+.vf2 .stat span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+  /* DIY vs Installation */
+.vf2 .split {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 18px;
+}
+
+.vf2 .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+.vf2 .panelMaroon {
+    background: linear-gradient(180deg, rgba(107,29,29,.98), rgba(70,20,20,.98));
+    border-color: rgba(255,255,255,.14);
+    color: #fff;
+}
+
+.vf2 .panelMaroon .muted {
+    color: rgba(255,255,255,.78);
+}
+
+.vf2 .panelMaroon li {
+    color: rgba(255,255,255,.82);
+}
+
+.vf2 .panelMaroon .check {
+    background: rgba(255,255,255,.16);
+    border-color: rgba(255,255,255,.20);
+    color: #fff;
+}
+
+.vf2 .ctaBox {
+    margin-top: 18px;
+    background: #fff;
+    border: 1px solid rgba(107,29,29,.28);
+    border-radius: var(--r);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+  /* Testimonials */
+.vf2 .testGrid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3,1fr);
+    margin-top: 18px;
+}
+
+.vf2 .tCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px;
+    box-shadow: var(--shadow);
+}
+
+.vf2 .stars {
+    color: var(--yellow);
+    letter-spacing: 2px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.vf2 .tFooter {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.vf2 .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: rgba(107,29,29,.12);
+    border: 1px solid rgba(107,29,29,.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--maroon);
+    font-weight: 1000;
+}
+
+.vf2 .bar {
+    margin-top: 20px;
+    border-radius: 22px;
+    background: linear-gradient(90deg, rgba(107,29,29,.96), rgba(70,20,20,.96));
+    color: #fff;
+    padding: 18px;
+    box-shadow: var(--shadow2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.vf2 .bar .muted {
+    color: rgba(255,255,255,.78);
+}
+
+.vf2 .barActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.vf2 .miniStats {
+    margin-top: 14px;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4,1fr);
+}
+
+.vf2 .miniStat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    padding: 14px;
+    text-align: center;
+}
+
+.vf2 .miniStat strong {
+    display: block;
+    font-weight: 1000;
+}
+
+.vf2 .miniStat span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+  /* Contractors block */
+.vf2 .contract {
+    background: linear-gradient(90deg, rgba(15,23,42,.86) 0%, rgba(15,23,42,.72) 52%, rgba(15,23,42,.30) 100%),
+      url('REPLACE_IMG_CONTRACTORS_BG');
+    background-size: cover;
+    background-position: center;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: var(--shadow2);
+    border: 1px solid rgba(229,234,242,.6);
+}
+
+.vf2 .contractIn {
+    padding: 28px 18px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    color: #fff;
+}
+
+.vf2 .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.vf2 .tab {
+    font-size: 12px;
+    font-weight: 1000;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.16);
+}
+
+.vf2 .tab.active {
+    background: rgba(255,255,255,.16);
+}
+
+.vf2 .contractCard {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 18px;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+}
+
+.vf2 .cItem {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 10px;
+    color: rgba(255,255,255,.84);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.vf2 .miniI {
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.16);
+    color: #fff;
+    font-weight: 1000;
+    flex: 0 0 22px;
+    margin-top: 1px;
+}
+
+.vf2 .contractActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+  /* Final CTA */
+.vf2 .final {
+    margin-top: 26px;
+    background: radial-gradient(800px 320px at 30% 10%, rgba(107,29,29,.28), transparent 60%),
+      linear-gradient(180deg, #0b1220 0%, #0f172a 70%, #0b1220 100%);
+    color: #fff;
+    padding: 76px 0;
+}
+
+.vf2 .final .muted {
+    color: rgba(255,255,255,.78);
+}
+
+.vf2 .finalActions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.vf2 .finalBadges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+.vf2 .finalBadge {
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.84);
+}
+
+  /* Responsive */
+@media (max-width: 980px) {
+    .vf2 .heroGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .vf2 .cards3 {
+        grid-template-columns: 1fr;
+    }
+
+    .vf2 .whyGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .vf2 .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vf2 .split {
+        grid-template-columns: 1fr;
+    }
+
+    .vf2 .ctaBox {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .vf2 .testGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .vf2 .bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .vf2 .miniStats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vf2 .contractIn {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="vf2">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="ct">
+      <div class="heroGrid">
+        <div>
+          <div class="pills">
+            <span class="pill"><span class="dot"></span> Licensed & Insured</span>
+            <span class="pill"><span class="dot"></span> HOA-Compliant Materials</span>
+            <span class="pill"><span class="dot"></span> Local Inventory – No Long Waits</span>
+          </div>
+
+          <h1>Premium Fence Materials in Tampa, FL – Built for Florida Weather</h1>
+
+          <p class="muted small">
+            High-grade PVC, Wood, and Aluminum fence materials available for pickup or professional installation.
+            Trusted by homeowners and contractors across Tampa Bay.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn btn-blue" href="#quote">Get a Free Quote Today</a>
+            <a class="btn btn-outline" href="tel:REPLACE_PHONE">Call Now – (813) 443-0771</a>
+          </div>
+
+          <p class="small muted" style="margin-top:10px;">
+            Fast response time · Local team · Transparent pricing
+          </p>
+        </div>
+
+        <div class="heroImg">
+          <img src="REPLACE_IMG_HERO" alt="Fence materials in Tampa">
+          <div class="heroBadge">15+ Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="sec">
+    <div class="ct center">
+      <h2>Choose the Right Fence Material for Your Property</h2>
+      <p class="muted small">Each material offers unique benefits for Tampa’s climate and your specific needs.</p>
+
+      <div class="cards3" style="text-align:left;">
+        <!-- PVC -->
+        <article class="card">
+          <div class="cImg"><img src="REPLACE_IMG_PVC" alt="PVC fence materials"></div>
+          <div class="cBody">
+            <div class="cMeta"><span class="ico">■</span> PVC Fence Materials</div>
+            <p class="muted small">Low maintenance, UV-protected, and designed to withstand Florida humidity and heat.</p>
+            <ul>
+              <li><span class="check">✓</span> Won’t rot, warp, or yellow</li>
+              <li><span class="check">✓</span> Hurricane-resistant options</li>
+              <li><span class="check">✓</span> Ideal for HOA communities</li>
+            </ul>
+            <a class="cLink" href="#quote">View PVC Options →</a>
+          </div>
+        </article>
+
+        <!-- WOOD -->
+        <article class="card">
+          <div class="cImg"><img src="REPLACE_IMG_WOOD" alt="Wood fence materials"></div>
+          <div class="cBody">
+            <div class="cMeta"><span class="ico">▦</span> Wood Fence Materials</div>
+            <p class="muted small">Classic style with professional-grade lumber built for strength and longevity.</p>
+            <ul>
+              <li><span class="check">✓</span> Pressure-treated for moisture resistance</li>
+              <li><span class="check">✓</span> Great for repairs & replacements</li>
+              <li><span class="check">✓</span> Great value for large properties</li>
+            </ul>
+            <a class="cLink" href="#quote">See Wood Materials →</a>
+          </div>
+        </article>
+
+        <!-- ALUMINUM -->
+        <article class="card">
+          <div class="cImg"><img src="REPLACE_IMG_ALU" alt="Aluminum fence materials"></div>
+          <div class="cBody">
+            <div class="cMeta"><span class="ico">▯</span> Aluminum Fence Materials</div>
+            <p class="muted small">Rust-proof, modern fencing ideal for pools, front yards, and premium properties.</p>
+            <ul>
+              <li><span class="check">✓</span> Code-compliant for pool enclosures</li>
+              <li><span class="check">✓</span> Lightweight and strong</li>
+              <li><span class="check">✓</span> Coastal-friendly materials</li>
+            </ul>
+            <a class="cLink" href="#quote">Explore Aluminum Fencing →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LOCAL -->
+  <section class="sec why">
+    <div class="ct center">
+      <h2>Why Buy Fence Materials from a Local Tampa Company?</h2>
+      <p class="muted small">We understand Tampa’s unique requirements and deliver materials built for this climate.</p>
+
+      <div class="whyGrid" style="text-align:left;">
+        <div class="wCard">
+          <div class="wIcon">🏠</div>
+          <h3>HOA Expertise</h3>
+          <p class="muted small">We help you choose materials that meet HOA and city regulations across Tampa Bay.</p>
+          <p class="small" style="margin-top:8px; color: var(--maroon); font-weight:900;">✓ Compliance support</p>
+        </div>
+
+        <div class="wCard">
+          <div class="wIcon">🌦️</div>
+          <h3>Florida Weather Ready</h3>
+          <p class="muted small">Designed for humidity, heavy rain, and high winds — built to last.</p>
+          <p class="small" style="margin-top:8px; color: var(--yellow); font-weight:900;">⚡ Hurricane-ready options</p>
+        </div>
+
+        <div class="wCard">
+          <div class="wIcon">📦</div>
+          <h3>In-Stock & Local</h3>
+          <p class="muted small">Avoid waiting weeks. Local inventory available for faster project timelines.</p>
+          <p class="small" style="margin-top:8px; color: var(--green); font-weight:900;">✓ Same-day pickup available</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>15+</strong><span>Years in Business</span></div>
+        <div class="stat"><strong>500+</strong><span>Projects Completed</span></div>
+        <div class="stat"><strong>100%</strong><span>Licensed & Insured</span></div>
+        <div class="stat"><strong>24/7</strong><span>Customer Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIY vs INSTALLATION -->
+  <section class="sec">
+    <div class="ct center">
+      <h2>DIY Project or Professional Installation?</h2>
+      <p class="muted small">Whether you’re doing it yourself or need expert installation, we’ve got you covered.</p>
+
+      <div class="split" style="text-align:left;">
+        <div class="panel">
+          <h3>DIY Materials</h3>
+          <p class="muted small">Get contractor-grade materials with expert guidance for your project.</p>
+          <ul>
+            <li><span class="check">✓</span> Buy only the materials you need</li>
+            <li><span class="check">✓</span> Contractor-grade quality</li>
+            <li><span class="check">✓</span> Local pickup or fast delivery</li>
+            <li><span class="check">✓</span> Guidance from fence specialists</li>
+          </ul>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-outline" href="#quote">Shop DIY Materials</a>
+            <a class="btn btn-blue" href="tel:REPLACE_PHONE">Call to Confirm Stock</a>
+          </div>
+        </div>
+
+        <div class="panel panelMaroon">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <h3 style="margin:0;">Professional Installation</h3>
+            <span class="pill" style="background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); color:#fff;">
+              Most Popular
+            </span>
+          </div>
+          <p class="muted small" style="margin-top:8px;">Save time and get peace of mind with a licensed installation team.</p>
+          <ul>
+            <li><span class="check">✓</span> Professional installation available</li>
+            <li><span class="check">✓</span> Faster, safer, and code-compliant</li>
+            <li><span class="check">✓</span> One team, one warranty</li>
+            <li><span class="check">✓</span> Custom solutions available</li>
+          </ul>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-outline" style="background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18);" href="#quote">Request Installation Quote</a>
+            <a class="btn btn-outline" style="background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18);" href="tel:REPLACE_PHONE">Call Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctaBox" id="quote" style="text-align:left;">
+        <div>
+          <strong style="display:block; font-size: 16px;">Not sure which option is right for you?</strong>
+          <span class="small muted">Our fence specialists can help you estimate the best materials for your project and budget.</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-blue" href="#quote">Get a Free Material or Installation Quote</a>
+          <a class="btn btn-outline" href="tel:REPLACE_PHONE">📞 (813) 443-0771</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec" style="padding-top: 34px;">
+    <div class="ct center">
+      <h2>Trusted by Homeowners Across Tampa Bay</h2>
+      <p class="muted small">See why customers choose us for quality materials and service.</p>
+
+      <div class="testGrid" style="text-align:left;">
+        <div class="tCard">
+          <div class="stars">★★★★★</div>
+          <p class="muted small">“Vilo Fence helped us choose the right PVC materials for our HOA. Fast service and great quality.”</p>
+          <div class="tFooter">
+            <div class="avatar">T</div>
+            <div>
+              <strong class="small">Tampa Homeowner</strong><br>
+              <span class="small muted">Tampa, FL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tCard">
+          <div class="stars">★★★★★</div>
+          <p class="muted small">“Great pricing and clear guidance. We picked up materials same day and finished our repair quickly.”</p>
+          <div class="tFooter">
+            <div class="avatar">B</div>
+            <div>
+              <strong class="small">Brandon Resident</strong><br>
+              <span class="small muted">Brandon, FL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tCard">
+          <div class="stars">★★★★★</div>
+          <p class="muted small">“Professional team and excellent materials. Installation was smooth and the fence looks amazing.”</p>
+          <div class="tFooter">
+            <div class="avatar">R</div>
+            <div>
+              <strong class="small">Riverview Customer</strong><br>
+              <span class="small muted">Riverview, FL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join bar -->
+      <div class="bar">
+        <div>
+          <strong style="font-size:16px;">Join Our Satisfied Tampa Bay Customers</strong><br>
+          <span class="muted small">See more reviews or request your free quote today.</span>
+        </div>
+        <div class="barActions">
+          <a class="btn btn-outline" href="#top">Read More Reviews</a>
+          <a class="btn btn-maroon" href="#quote">Get Your Free Quote</a>
+        </div>
+      </div>
+
+      <div class="miniStats">
+        <div class="miniStat"><strong>500+</strong><span>Happy Customers</span></div>
+        <div class="miniStat"><strong>15+</strong><span>Years Experience</span></div>
+        <div class="miniStat"><strong>5-Star</strong><span>Rated Service</span></div>
+        <div class="miniStat"><strong>100%</strong><span>Licensed & Insured</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRACTORS -->
+  <section class="sec">
+    <div class="ct">
+      <div class="contract">
+        <div class="contractIn">
+          <div>
+            <div class="tabs">
+              <span class="tab">Wholesale</span>
+              <span class="tab active">Local</span>
+              <span class="tab">Tampa Contractors</span>
+            </div>
+
+            <h2 style="color:#fff; margin:0 0 10px;">Your Trusted Source for Fence Materials in Tampa, Florida</h2>
+            <p class="small" style="color: rgba(255,255,255,.80); margin:0;">
+              Contractors across Tampa Bay trust us for reliable, high-quality materials that meet Florida building needs and stand up to humidity and heat.
+            </p>
+
+            <div class="contractActions">
+              <a class="btn btn-maroon" href="#quote">Get Contractor Pricing</a>
+              <a class="btn btn-outline" href="tel:REPLACE_PHONE">Call (813) 443-0771</a>
+            </div>
+
+            <p class="small" style="margin-top:10px; color: rgba(255,255,255,.72);">
+              Proudly serving Tampa contractors · Local inventory · Fast turnaround
+            </p>
+          </div>
+
+          <div class="contractCard">
+            <strong style="display:block; font-size: 14px;">For Tampa Contractors</strong>
+
+            <div class="cItem"><span class="miniI">✓</span>
+              <div><strong>Contractor Wholesale Pricing</strong><br><span class="small" style="color: rgba(255,255,255,.72);">Special rates for recurring projects and bulk orders.</span></div>
+            </div>
+
+            <div class="cItem"><span class="miniI">✓</span>
+              <div><strong>Large Inventory in Tampa</strong><br><span class="small" style="color: rgba(255,255,255,.72);">Popular PVC, wood, and aluminum options ready to go.</span></div>
+            </div>
+
+            <div class="cItem"><span class="miniI">✓</span>
+              <div><strong>Florida-Compliant Materials</strong><br><span class="small" style="color: rgba(255,255,255,.72);">Built for local conditions and HOA expectations.</span></div>
+            </div>
+
+            <div class="cItem"><span class="miniI">✓</span>
+              <div><strong>Quick Turnaround</strong><br><span class="small" style="color: rgba(255,255,255,.72);">Keep projects on schedule with local supply.</span></div>
+            </div>
+
+            <div style="margin-top:14px; height:1px; background: rgba(255,255,255,.16);"></div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-maroon" href="#quote">Request Contractor Quote</a>
+              <a class="btn btn-outline" href="#top">View Materials</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="final">
+      <div class="ct center">
+        <h2 style="color:#fff; margin:0 0 10px;">Ready to Start Your Fence Project?</h2>
+        <p class="muted small">Whether you need materials for a small repair or a full property installation, we’re here to help.</p>
+
+        <div class="finalActions">
+          <a class="btn btn-maroon" href="#quote">Request Your Free Quote</a>
+          <a class="btn btn-outline" href="tel:REPLACE_PHONE">Call Now – (813) 443-0771</a>
+        </div>
+
+        <div class="finalBadges">
+          <span class="finalBadge">Fast Response Time</span>
+          <span class="finalBadge">Licensed & Insured</span>
+          <span class="finalBadge">5-Star Service</span>
+          <span class="finalBadge">No Obligation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
